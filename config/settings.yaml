@@ -1,0 +1,59 @@
+# ============================================
+# Gesture Control System — Application Settings
+# ============================================
+
+camera:
+  device_id: 0                # Webcam device index (0 = default)
+  width: 1280                 # Capture width
+  height: 720                 # Capture height
+  fps: 30                     # Target FPS
+  flip_horizontal: true       # Mirror mode for natural interaction
+
+# DroidCam — Mobile phone camera over WiFi/USB
+# Install DroidCam on your phone and PC client, then set your phone's IP below.
+# To find your phone IP: open DroidCam app on phone → it shows the IP.
+droidcam:
+  enabled: false              # Set to true to use DroidCam
+  ip: ""                      # Your phone's IP address (blank = not used)
+  port: 4747                  # DroidCam port (default: 4747)
+  prefer_over_webcam: false   # When true, prefer DroidCam over laptop webcam
+
+detection:
+  yolo_model_path: "models/yolo/weights/gesture_yolov8n.pt"
+  yolo_confidence: 0.5        # Minimum confidence for YOLO detections
+  yolo_iou_threshold: 0.45    # NMS IoU threshold
+  use_yolo: false             # Enable/disable YOLO detection
+  use_mediapipe: true         # Enable/disable MediaPipe tracking
+
+mediapipe:
+  max_hands: 2                # Maximum number of hands to detect
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.6
+  model_complexity: 1         # 0=lite, 1=full
+
+gesture:
+  cooldown_ms: 500            # Minimum time between same gesture actions
+  debounce_frames: 3          # Frames a gesture must persist to trigger
+  swipe_threshold: 80         # Minimum pixel distance for swipe detection
+  pinch_threshold: 40         # Max distance (px) between fingers for pinch
+  cursor_smoothing: 0.7       # Smoothing factor for cursor movement (0-1)
+
+actions:
+  enabled: true               # Master switch for action execution
+  cursor_speed: 1.5           # Cursor movement multiplier
+  scroll_speed: 3             # Scroll amount multiplier
+  safe_mode: true             # Prevent dangerous key combos
+
+display:
+  show_landmarks: true        # Draw hand landmarks on video
+  show_bounding_boxes: true   # Draw YOLO detection boxes
+  show_fps: true              # Show FPS counter
+  show_gesture_label: true    # Show detected gesture text
+  overlay_opacity: 0.7        # Opacity for overlay elements
+  window_name: "Gesture Control System"
+
+dashboard:
+  enabled: false              # Enable web dashboard
+  host: "127.0.0.1"
+  port: 8000
+  websocket_port: 8001

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time gesture control monitoring dashboard">
+    <title>Gesture Control — Live Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header" id="main-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">🖐️</span>
+                    <h1>Gesture Control</h1>
+                </div>
+                <span class="badge" id="connection-badge">Connecting...</span>
+            </div>
+            <div class="header-right">
+                <div class="mode-switcher" id="mode-switcher">
+                    <button class="mode-btn active" data-mode="default">Default</button>
+                    <button class="mode-btn" data-mode="presentation">Presentation</button>
+                    <button class="mode-btn" data-mode="media">Media</button>
+                    <button class="mode-btn" data-mode="browsing">Browsing</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Top Stats Row -->
+            <section class="stats-row" id="stats-row">
+                <div class="stat-card glass" id="fps-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="fps-value">0</span>
+                        <span class="stat-label">FPS</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill" id="fps-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card glass" id="gesture-card">
+                    <div class="stat-icon" id="gesture-icon">👋</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="gesture-value">None</span>
+                        <span class="stat-label">Current Gesture</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass" id="confidence-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="confidence-value">0%</span>
+                        <span class="stat-label">Confidence</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill confidence-fill" id="confidence-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card glass" id="status-card">
+                    <div class="stat-icon">🟢</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="status-value">Active</span>
+                        <span class="stat-label">System Status</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Gesture Map -->
+                <section class="panel glass" id="gesture-map-panel">
+                    <h2 class="panel-title">🗺️ Gesture Map</h2>
+                    <div class="gesture-grid" id="gesture-grid">
+                        <div class="gesture-item" data-gesture="open_palm">
+                            <span class="gesture-emoji">🖐️</span>
+                            <span class="gesture-name">Open Palm</span>
+                            <span class="gesture-action">Toggle System</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="fist">
+                            <span class="gesture-emoji">✊</span>
+                            <span class="gesture-name">Fist</span>
+                            <span class="gesture-action">Left Click</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="point">
+                            <span class="gesture-emoji">👆</span>
+                            <span class="gesture-name">Point</span>
+                            <span class="gesture-action">Move Cursor</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="peace">
+                            <span class="gesture-emoji">✌️</span>
+                            <span class="gesture-name">Peace</span>
+                            <span class="gesture-action">Right Click</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="thumbs_up">
+                            <span class="gesture-emoji">👍</span>
+                            <span class="gesture-name">Thumbs Up</span>
+                            <span class="gesture-action">Volume Up</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="thumbs_down">
+                            <span class="gesture-emoji">👎</span>
+                            <span class="gesture-name">Thumbs Down</span>
+                            <span class="gesture-action">Volume Down</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="ok_sign">
+                            <span class="gesture-emoji">👌</span>
+                            <span class="gesture-name">OK Sign</span>
+                            <span class="gesture-action">Screenshot</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="three_fingers">
+                            <span class="gesture-emoji">🤟</span>
+                            <span class="gesture-name">Three Fingers</span>
+                            <span class="gesture-action">Alt+Tab</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="swipe_left">
+                            <span class="gesture-emoji">👈</span>
+                            <span class="gesture-name">Swipe Left</span>
+                            <span class="gesture-action">Navigate Back</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="swipe_right">
+                            <span class="gesture-emoji">👉</span>
+                            <span class="gesture-name">Swipe Right</span>
+                            <span class="gesture-action">Navigate Forward</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="swipe_up">
+                            <span class="gesture-emoji">☝️</span>
+                            <span class="gesture-name">Swipe Up</span>
+                            <span class="gesture-action">Scroll Up</span>
+                        </div>
+                        <div class="gesture-item" data-gesture="swipe_down">
+                            <span class="gesture-emoji">👇</span>
+                            <span class="gesture-name">Swipe Down</span>
+                            <span class="gesture-action">Scroll Down</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Action History -->
+                <section class="panel glass" id="history-panel">
+                    <h2 class="panel-title">📜 Action History</h2>
+                    <div class="history-list" id="history-list">
+                        <div class="history-empty">
+                            <span class="empty-icon">⏳</span>
+                            <p>Waiting for gestures...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Performance Chart -->
+            <section class="panel glass" id="performance-panel">
+                <h2 class="panel-title">📈 Performance Monitor</h2>
+                <canvas id="fps-chart" width="800" height="200"></canvas>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Gesture-Based Screen Control System • Powered by MediaPipe + YOLOv8</p>
+            <p id="uptime-display">Uptime: 00:00:00</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+# ============================================
+# Gesture-to-Action Mapping Configuration
+# ============================================
+# Each gesture maps to an action type and parameters.
+# Users can customize these mappings without code changes.
+
+gestures:
+  # --- Static Gestures (detected by pose) ---
+  open_palm:
+    label: "Open Palm"
+    description: "All five fingers extended"
+    action: "media_play_pause"
+    params: {}
+    icon: "🖐️"
+    priority: 1
+
+  fist:
+    label: "Fist"
+    description: "All fingers closed"
+    action: "zoom_out"
+    params: {}
+    icon: "✊"
+    priority: 2
+
+  point:
+    label: "Point"
+    description: "Index finger extended, others closed"
+    action: "move_cursor"
+    params:
+      smooth: true
+    icon: "👆"
+    priority: 1
+
+  thumbs_up:
+    label: "Thumbs Up"
+    description: "Thumb extended upward"
+    action: "volume_up"
+    params:
+      amount: 5
+    icon: "👍"
+    priority: 3
+
+  thumbs_down:
+    label: "Thumbs Down"
+    description: "Thumb extended downward"
+    action: "volume_down"
+    params:
+      amount: 5
+    icon: "👎"
+    priority: 3
+
+  peace:
+    label: "Peace / Victory"
+    description: "Index and middle finger extended"
+    action: "right_click"
+    params: {}
+    icon: "✌️"
+    priority: 2
+
+  ok_sign:
+    label: "OK Sign"
+    description: "Thumb and index finger form circle"
+    action: "screenshot"
+    params:
+      save_path: "screenshots/"
+    icon: "👌"
+    priority: 4
+
+  three_fingers:
+    label: "Three Fingers"
+    description: "Index, middle, and ring finger extended"
+    action: "alt_tab"
+    params: {}
+    icon: "🤟"
+    priority: 3
+
+  # --- Dynamic Gestures (detected by motion) ---
+  swipe_left:
+    label: "Swipe Left"
+    description: "Horizontal hand movement to the left"
+    action: "navigate_back"
+    params:
+      key: "left"
+    icon: "👈"
+    priority: 2
+
+  swipe_right:
+    label: "Swipe Right"
+    description: "Horizontal hand movement to the right"
+    action: "navigate_forward"
+    params:
+      key: "right"
+    icon: "👉"
+    priority: 2
+
+  swipe_up:
+    label: "Swipe Up"
+    description: "Vertical hand movement upward"
+    action: "scroll_up"
+    params:
+      amount: 5
+    icon: "☝️"
+    priority: 2
+
+  swipe_down:
+    label: "Swipe Down"
+    description: "Vertical hand movement downward"
+    action: "scroll_down"
+    params:
+      amount: 5
+    icon: "👇"
+    priority: 2
+
+  pinch_in:
+    label: "Pinch In"
+    description: "Thumb and index finger coming together"
+    action: "left_click"
+    params: {}
+    icon: "🤏"
+    priority: 3
+
+  pinch_out:
+    label: "Pinch Out"
+    description: "Thumb and index finger spreading apart"
+    action: "zoom_in"
+    params: {}
+    icon: "🖖"
+    priority: 3
+
+# --- Mode Configuration ---
+modes:
+  presentation:
+    label: "Presentation Mode"
+    overrides:
+      swipe_left:
+        action: "key_press"
+        params:
+          key: "left"
+      swipe_right:
+        action: "key_press"
+        params:
+          key: "right"
+      fist:
+        action: "key_press"
+        params:
+          key: "escape"
+
+  media:
+    label: "Media Mode"
+    overrides:
+      fist:
+        action: "media_play_pause"
+        params: {}
+      swipe_left:
+        action: "media_previous"
+        params: {}
+      swipe_right:
+        action: "media_next"
+        params: {}
+
+  browsing:
+    label: "Browsing Mode"
+    overrides:
+      swipe_left:
+        action: "key_combo"
+        params:
+          keys: ["alt", "left"]
+      swipe_right:
+        action: "key_combo"
+        params:
+          keys: ["alt", "right"]

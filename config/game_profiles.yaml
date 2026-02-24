@@ -1,0 +1,100 @@
+# ============================================
+# Game Profile Configuration
+# ============================================
+# Each game profile defines gesture-to-key mappings
+# optimized for specific games.
+# Key types: "hold" (continuous) or "tap" (single press)
+
+profiles:
+  hill_climb_racing:
+    label: "Hill Climb Racing"
+    description: "Gesture controls for Hill Climb Racing"
+    
+    # Gesture-to-key mappings
+    gestures:
+      fist:
+        key: "right"
+        type: "hold"           # Hold key while gesture is active
+        label: "⛽ GAS"
+        description: "Accelerate — hold right arrow"
+        
+      open_palm:
+        key: "left"
+        type: "hold"
+        label: "🛑 BRAKE"
+        description: "Brake/Reverse — hold left arrow"
+
+      thumbs_up:
+        key: "up"
+        type: "tap"
+        label: "🚀 BOOST"
+        description: "Lean forward / Boost"
+        
+      peace:
+        key: "space"
+        type: "tap"
+        label: "⏸️ PAUSE"
+        description: "Pause game"
+
+      thumbs_down:
+        key: "down"
+        type: "tap" 
+        label: "↙️ LEAN BACK"
+        description: "Lean backward"
+
+    # What happens when no hand is detected
+    no_hand_action: "release_all"
+    
+    # Display settings
+    overlay_color: [0, 200, 255]       # Orange HUD
+    show_key_state: true               # Show which keys are held
+
+  general_racing:
+    label: "General Racing Game"
+    description: "Generic racing controls (WASD)"
+    
+    gestures:
+      fist:
+        key: "w"
+        type: "hold"
+        label: "⛽ GAS"
+        description: "Accelerate forward"
+        
+      open_palm:
+        key: "s"  
+        type: "hold"
+        label: "🛑 BRAKE"
+        description: "Brake/Reverse"
+
+      point:
+        key: "a"
+        type: "hold"
+        label: "⬅️ LEFT"
+        description: "Steer left"
+
+      peace:
+        key: "d"
+        type: "hold"
+        label: "➡️ RIGHT"
+        description: "Steer right"
+
+      thumbs_up:
+        key: "space"
+        type: "tap"
+        label: "🚀 NITRO"
+        description: "Boost / Nitro"
+
+    no_hand_action: "release_all"
+    overlay_color: [255, 100, 0]
+    show_key_state: true
+
+# Gesture recognition settings for game mode
+game_settings:
+  smoothing_window: 7                  # Frames for majority voting (higher = more stable)
+  smoothing_threshold: 0.5            # Min ratio to confirm gesture (lower = faster response)
+  hysteresis_bonus: 0.20              # Bonus for current gesture (anti-flicker)
+  min_confidence: 0.55                # Min gesture confidence (lowered for better detection)
+  release_delay_ms: 200               # Delay before releasing keys (prevents micro-releases)
+  camera_fps: 30
+  camera_width: 640                   # Lower res = faster for gaming
+  camera_height: 480

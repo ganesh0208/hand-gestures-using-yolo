@@ -1,0 +1,24 @@
+# Core Computer Vision & ML
+ultralytics>=8.0.0          # YOLOv8 for gesture detection
+opencv-python>=4.8.0        # Video capture & processing
+mediapipe>=0.10.0           # Hand landmark tracking
+
+# Screen Control
+pyautogui>=0.9.54           # Mouse & keyboard automation
+pynput>=1.7.6               # Low-level input control
+
+# Configuration
+pyyaml>=6.0                 # YAML config parsing
+
+# Dashboard Backend
+fastapi>=0.104.0            # Async API framework
+uvicorn>=0.24.0             # ASGI server
+websockets>=12.0            # WebSocket support
+
+# Data & Training
+albumentations>=1.3.0       # Image augmentation
+numpy>=1.24.0               # Numerical operations
+Pillow>=10.0.0              # Image handling
+
+# Utilities
+colorama>=0.4.6             # Colored terminal output
