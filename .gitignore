@@ -34,6 +34,12 @@ data/gestures/*/
 data/annotations/
 runs/
 
+# Screenshots
+screenshots/
+
 # Logs
 *.log
 logs/
+
+# Model files
+yolov8n.pt
